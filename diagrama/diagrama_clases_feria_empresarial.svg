@@ -1,0 +1,98 @@
+<svg width="1050" height="780" viewBox="0 0 1050 780" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="13">
+<rect width="1050" height="780" fill="#ffffff"/>
+<defs>
+<marker id="tri" viewBox="0 0 20 16" refX="18" refY="8" markerWidth="16" markerHeight="14" orient="auto-start-reverse">
+<path d="M2 2 L18 8 L2 14 Z" fill="#ffffff" stroke="#333333" stroke-width="1"/>
+</marker>
+<marker id="odiamond" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="18" markerHeight="12" orient="auto-start-reverse">
+<path d="M1 6 L10 1 L19 6 L10 11 Z" fill="#ffffff" stroke="#333333" stroke-width="1"/>
+</marker>
+<marker id="fdiamond" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="18" markerHeight="12" orient="auto-start-reverse">
+<path d="M1 6 L10 1 L19 6 L10 11 Z" fill="#333333" stroke="#333333" stroke-width="1"/>
+</marker>
+</defs>
+
+<!-- FeriaEmpresarial -->
+<g>
+<rect x="410" y="20" width="280" height="150" fill="#7ec8e3" stroke="#333333"/>
+<line x1="410" y1="48" x2="690" y2="48" stroke="#333333"/>
+<line x1="410" y1="128" x2="690" y2="128" stroke="#333333"/>
+<text x="550" y="38" text-anchor="middle" font-weight="bold">FeriaEmpresarial</text>
+<text x="418" y="64">-empresas : List&lt;Empresa&gt;</text>
+<text x="418" y="80">-stands : List&lt;Stand&gt;</text>
+<text x="418" y="96">-visitantes : List&lt;Visitante&gt;</text>
+<text x="418" y="118">+registrarEmpresa(e: Empresa) : void</text>
+<text x="418" y="152">+generarReporte() : String</text>
+</g>
+
+<!-- Empresa -->
+<g>
+<rect x="30" y="270" width="220" height="140" fill="#7ec8e3" stroke="#333333"/>
+<line x1="30" y1="298" x2="250" y2="298" stroke="#333333"/>
+<line x1="30" y1="368" x2="250" y2="368" stroke="#333333"/>
+<text x="140" y="288" text-anchor="middle" font-weight="bold">Empresa</text>
+<text x="38" y="314">-nombre : String</text>
+<text x="38" y="330">-sector : String</text>
+<text x="38" y="346">-correoElectronico : String</text>
+<text x="38" y="386">+mostrarInfo() : String</text>
+</g>
+
+<!-- Stand -->
+<g>
+<rect x="285" y="270" width="220" height="140" fill="#7ec8e3" stroke="#333333"/>
+<line x1="285" y1="298" x2="505" y2="298" stroke="#333333"/>
+<line x1="285" y1="368" x2="505" y2="368" stroke="#333333"/>
+<text x="395" y="288" text-anchor="middle" font-weight="bold">Stand</text>
+<text x="293" y="314">-numero : int</text>
+<text x="293" y="330">-ubicacion : String</text>
+<text x="293" y="346">-tamano : TamanoStand</text>
+<text x="293" y="386">+asignarEmpresa(e: Empresa) : void</text>
+</g>
+
+<!-- Visitante -->
+<g>
+<rect x="540" y="270" width="240" height="140" fill="#7ec8e3" stroke="#333333"/>
+<line x1="540" y1="298" x2="780" y2="298" stroke="#333333"/>
+<line x1="540" y1="368" x2="780" y2="368" stroke="#333333"/>
+<text x="660" y="288" text-anchor="middle" font-weight="bold">Visitante</text>
+<text x="548" y="314">-nombre : String</text>
+<text x="548" y="330">-identificacion : String</text>
+<text x="548" y="346">-correoElectronico : String</text>
+<text x="548" y="386">+dejarComentario(c: Comentario) : void</text>
+</g>
+
+<!-- Comentario -->
+<g>
+<rect x="560" y="530" width="220" height="150" fill="#93d5c0" stroke="#333333"/>
+<line x1="560" y1="558" x2="780" y2="558" stroke="#333333"/>
+<line x1="560" y1="628" x2="780" y2="628" stroke="#333333"/>
+<text x="670" y="548" text-anchor="middle" font-weight="bold">Comentario</text>
+<text x="568" y="574">-fecha : LocalDate</text>
+<text x="568" y="590">-calificacion : int</text>
+<text x="568" y="606">-texto : String</text>
+<text x="568" y="646">+mostrar() : String</text>
+</g>
+
+<!-- Feria y Empresa agregacion -->
+<path d="M410 95 L330 95 L330 270" fill="none" stroke="#333333" marker-start="url(#odiamond)"/>
+<text x="336" y="130">0..*</text>
+
+<!-- Feria y Stand agregacion -->
+<line x1="550" y1="170" x2="550" y2="270" stroke="#333333" marker-start="url(#odiamond)"/>
+<text x="558" y="230">0..*</text>
+
+<!-- Feria y Visitante agregacion -->
+<path d="M690 95 L790 95 L790 270" fill="none" stroke="#333333" marker-start="url(#odiamond)"/>
+<text x="796" y="130">0..*</text>
+
+<!-- Empresa y Stand: asociacion -->
+<line x1="250" y1="330" x2="285" y2="330" stroke="#333333"/>
+<text x="253" y="322">1</text>
+<text x="253" y="345">0..1</text>
+
+<!-- Visitante y Comentario: composicion -->
+<line x1="660" y1="410" x2="660" y2="530" stroke="#333333" marker-start="url(#fdiamond)"/>
+<text x="668" y="430">1</text>
+<text x="668" y="515">0..*</text>
+
+</svg>
